@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+tensorflow-cpu; sys_platform == "linux"
+tensorflow; sys_platform != "linux"
+pillow
+numpy

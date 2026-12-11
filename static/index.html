@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalkboard Digit Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div class="eyebrow">Interactive Handwriting Studio</div>
+      <h1>Chalkboard Digit Studio</h1>
+      <p class="subtitle">
+        Sketch a single digit from <strong>0</strong> to <strong>9</strong> on the slate and watch it come to life.
+      </p>
+    </header>
+
+    <section class="workspace-grid" aria-label="Chalkboard and prediction stage">
+      <!-- Left Column: Slate Blackboard & Controls -->
+      <div class="board-panel">
+        <div class="wood-frame">
+          <div class="slate-bezel">
+            <canvas
+              id="chalkboard"
+              width="280"
+              height="280"
+              aria-label="Handwriting chalkboard canvas"
+            ></canvas>
+            <div id="board-hint" class="board-hint">Draw a digit here</div>
+          </div>
+          <div class="chalk-ledge" aria-hidden="true">
+            <span class="chalk-stick chalk-white"></span>
+            <span class="chalk-stick chalk-cream"></span>
+            <span class="chalk-dust-smudge"></span>
+          </div>
+        </div>
+
+        <div class="controls-card">
+          <div class="slider-row">
+            <label for="chalk-size" class="slider-label">
+              <span>Chalk Size</span>
+              <span class="size-readout">
+                <span id="chalk-dot" class="chalk-dot" aria-hidden="true"></span>
+                <strong id="chalk-size-value">18px</strong>
+              </span>
+            </label>
+            <input
+              type="range"
+              id="chalk-size"
+              min="10"
+              max="28"
+              value="18"
+              step="1"
+            />
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" id="clear-btn" class="btn btn-secondary">
+              Clear Board
+            </button>
+            <button type="button" id="predict-btn" class="btn btn-primary">
+              <span class="btn-label">Predict</span>
+              <span class="btn-kbd" aria-hidden="true">Enter</span>
+            </button>
+          </div>
+
+          <div id="feedback-banner" class="feedback-banner hidden" role="alert"></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Creative Prediction Showcase -->
+      <div class="stage-panel">
+        <div id="stage-card" class="stage-card is-idle">
+          <div class="stage-top-row">
+            <div class="hero-block">
+              <div class="hero-orb" id="hero-orb">
+                <span id="hero-digit" class="hero-digit">?</span>
+              </div>
+            </div>
+
+            <div class="lens-frame">
+              <div class="lens-viewport">
+                <img
+                  id="snapshot-img"
+                  class="snapshot-img hidden"
+                  alt="Centered 28 by 28 input snapshot"
+                />
+                <div id="snapshot-placeholder" class="snapshot-placeholder">
+                  <span>28×28</span>
+                </div>
+              </div>
+              <span class="lens-label">28×28 Input Snapshot</span>
+            </div>
+          </div>
+
+          <div id="reaction-badge" class="reaction-badge tone-idle">
+            Chalk up a digit on the slate and hit <strong>Predict</strong>!
+          </div>
+
+          <div class="spotlight-section">
+            <div class="spotlight-header">
+              <span>Digit Spotlight Strip</span>
+              <span id="confidence-pill" class="confidence-pill">Waiting for chalk</span>
+            </div>
+            <div id="spotlight-strip" class="spotlight-strip" aria-label="Digit confidence distribution">
+              <!-- Populated by app.js for digits 0-9 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

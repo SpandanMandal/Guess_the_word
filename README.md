@@ -50,3 +50,14 @@ An interactive full-stack web application built around `cnn_mnist.keras` using *
 4. **Open in your browser**
 
    Visit [http://localhost:8000](http://localhost:8000), chalk up a digit on the blackboard, and click **Predict** (or press `Enter`).
+
+## Deploying on Render
+
+The repository includes [render.yaml](render.yaml) and [.python-version](.python-version) (`3.12.10`).
+
+- **Blueprint deploy:** Connect the GitHub repository in Render (**New + → Blueprint**), and Render will pick up `render.yaml` automatically.
+- **Manual Web Service:**
+  - **Runtime:** Python 3 (uses `.python-version` = `3.12.10`)
+  - **Build Command:** `pip install -r requirements.txt`
+  - **Start Command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
+  - **Health Check Path:** `/health`
